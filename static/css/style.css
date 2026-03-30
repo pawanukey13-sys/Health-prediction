@@ -1,0 +1,197 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+.container{
+    display: flex;
+    min-height: 100vh;
+}
+body{
+    font-family: "Segoe UI" sans-serif;
+    background-color: #9ffbfc;
+    margin: 0;
+    
+}
+.left{
+    flex: 1;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: white;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: center;
+}
+.left h1{
+    font-size: 3.5rem;
+    color: #fff;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: start;
+    
+}
+.left p{
+    font-size: 25px;
+    opacity: 0.9;
+    margin-bottom: 30px;
+    align-items: center;
+}
+.left img{
+    width: 400px;
+    margin-top: 40px;
+    
+}
+.right{
+    flex: 1;
+    height: 100%;
+    display: grid;
+    justify-content: center ;
+    align-items: center;
+    padding: 40px;
+    overflow-y: auto;
+}
+.form-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+.input-group{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+label{
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+.home{
+    text-align: center;
+    margin: 60px;
+    
+}
+.home p{
+    font-size: 25px;
+    margin: 10px 0;
+    color: rgb(255, 140, 0);
+
+}
+.menu a{
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 20px;
+    background-color: rgba(224, 12, 76, 0.482);
+    color: blanchedalmond;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.menu a:hover{
+    background: #4de307;
+    transform: translateY(-5px);
+}
+.page{
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+h1{
+    text-align: center;
+    padding: 20px;
+    color: rgb(9, 231, 68);
+    font-size: 2.5rem;
+}
+
+.card{
+    margin: 20px auto;
+    padding: 40px;
+    width: 550px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgb(0, 0,0, 0.05);
+    transition: 0.3s ease;
+}
+.card:hover{
+    transform: translateY(-5px);
+}
+.card h2{
+    margin-bottom: 10px;
+    color: #1e17eb;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 700;
+}
+.subtitle {
+    color: #6b7280;
+    margin-bottom: 15px;
+}
+
+
+input, select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1; /* Softer border */
+    background: white;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    border-color: #4f46e5;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+.section{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f9fafb;
+}
+.section h3{
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #2d3436;
+    padding: 10px;
+}
+.card-desc{
+    font-size: 2rem;
+    color: #636e72;
+    text-align: center;
+    margin-bottom: 15px;
+}
+button{
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #e99208;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover{
+    opacity: 0.9;
+    transform: scale(1.02);
+    background-color: #0944db;
+}
+#heart_result,
+#Diabetes_result,
+#liver_result,
+#mental_model{
+   margin: 10px;
+   padding: 10px;
+   background: #f1f2f6;
+   font-weight: bold;
+   text-align: center;
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Depresion prediction</title>
+    <link
+      rel="stylesheet"
+      href="{{url_for('static',filename='css/style.css')}}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!--left panel-->
+      <div class="left">
+        <h1>Mental Health AI</h1>
+        <p>
+          Predict mental health risk using AI-powered insights. Simple. Fast.
+          Reliable.
+        </p>
+        <img
+          src="{{url_for('static',filename = 'images/mental.png')}}"
+          alt="mental health"
+        />
+        <!-- <img src="{{url_for('static',filename = 'images/mental2.jpg')}}" alt=""> -->
+      </div>
+
+      <!--Right panel -->
+      <div class="right">
+        <div class="card">
+          <div class="icon"></div>
+          <h2>Mentel health prediction</h2>
+          <p class="subtitle">Enter details below</p>
+
+          <!--section 1-->
+
+          <div class="section">
+            <h3>Personal Info</h3>
+
+            <div class="form-grid">
+              <div class="input-group">
+                <label>Gender</label>
+                <select id="gender">
+                  <option>Male</option>
+                  <option>Female</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label>Age</label>
+                <input id="mental_Age" placeholder="Enter age" />
+              </div>
+            </div>
+          </div>
+
+          <!--section 2-->
+          <div class="section">
+            <h3>Acadmic and Health</h3>
+            <div class="form-grid">
+              <div class="input-group">
+                <label>Course</label>
+                <select id="course">
+                  <option>Engineering</option>
+                  <option>Islamic education</option>
+                  <option>BIT</option>
+                  <option>Laws</option>
+                  <option>Mathemathics</option>
+                  <option>Pendidikan islam</option>
+                  <option>BCS</option>
+                  <option>Human Resources</option>
+                  <option>Psychology</option>
+                  <option>Accounting</option>
+                  <option>Marine science</option>
+                  <option>Banking Studies</option>
+                  <option>Business Administration</option>
+                  <option>Biomedical science</option>
+                  <option>IT</option>
+                  <option>Human Sciences</option>
+                  <option>Biotechnology</option>
+                  <option>Communication</option>
+                  <option>Diploma Nursing</option>
+                  <option>Radiography</option>
+                  <option>Nursing</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label>Year</label>
+                <select id="year">
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="CGPA">CGPA</label>
+                <select id="CGPA">
+                  <option>3.00 - 3.49</option>
+                  <option>3.50 - 4.00</option>
+                  <option>2.50 - 2.99</option>
+                  <option>2.00 - 2.49</option>
+                  <option>0 - 1.99</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="Marital_status">Married</label>
+                <select name="Marital_status" id="Marital_status">
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="Anxiety">Anxiety</label>
+                <select name="Anxiety" id="Anxiety">
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="treatment">Treatment</label>
+                <select name="treatment" id="treatment">
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <button onclick="mentalpredict()">Predict</button>
+          <div id="mental_model"></div>
+        </div>
+      </div>
+    </div>
+    <script src="{{url_for('static',filename='js/script.js')}}"></script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liver Prediction</title>
+    <link
+      rel="stylesheet"
+      href="{{url_for('static',filename='css/style.css')}}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!--left panel-->
+      <div class="left">
+        <h1>Liver Disease AI</h1>
+        <p>Predict liver disease using AI insights Simple.Fast.Reliable</p>
+        <img src="{{url_for('static',filename='images/liver1.webp')}}" alt="liver type" />
+      </div>
+      <div class="right">
+        <div class="card">
+          <div class="icon"></div>
+          <h2>Liver Disease Prediction</h2>
+          <p class="subtitle">Enter details below</p>
+          <!---section 1-->
+          <div class="section">
+            <h3>Patient Information</h3>
+            <div class="form-grid">
+              <div class="input-group">
+                <label>Age</label>
+                <input id="liver_Age" placeholder="Age" />
+              </div>
+
+              <div class="input-group">
+                <label for="Gender">Gender</label>
+                <select name="Gender" id="Gender">
+                  <option>Male</option>
+                  <option>Female</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!--section 2  -->
+          <div class="section">
+            <h3>Medical Parameters</h3>
+            <div class="form-grid">
+            <div class="input-group">
+               <label>Total Bilirubin</label>
+               <input id="Total_Bilirubin" placeholder="Total Bilirubin">
+            </div>
+            <div class="input-group">
+               <label>Direct Bilirubin</label>
+               <input id="Direct_Bilirubin" placeholder="Direct Bilirubin">
+            </div>
+         
+            <div class="input-group">
+               <label>Alkaline Phosphotase</label>
+               <input id="Alkaline_Phosphotase" placeholder="Alkaline Phosphotase">
+            </div>
+            <div class="input-group">
+               <label>Aspartate Aminotransferase</label>
+               <input id="Aspartate_Aminotransferase" placeholder="Aspartate Aminotransferase">
+            </div>
+            <div class="input-group">
+               <label>Total Protiens</label>
+               <input id="Total_Protiens" placeholder="Total Protiens">
+            </div>
+            
+            <div class="input-group">
+               <label>Albumin</label>
+               <input id="Albumin" placeholder="Albumin">
+            </div>
+            <div class="input-group">
+               <label>Albumin and Globulin Ratio</label>
+               <input id="Albumin_and_Globulin_Ratio" placeholder="Albumin and Globulin Ratio">
+            </div>
+          </div>
+
+          <button onclick="liverpredict()">predict</button>
+          <div id="liver_result"></div>
+        </div>
+      </div>
+    </div>
+    <script src="{{url_for('static',filename='js/script.js')}}"></script>
+  </body>
+</html>

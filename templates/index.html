@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Health Application</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+</head>
+<body>
+    <h1>AI Based Disease Prediction</h1>
+    <div class="home">
+      <p>Welcome to Disease prediction page with the help of AI</p>
+      <p>Choose a model:</p>
+      <div class="menu">
+        <a href="/heart">Heart</a>
+        <a href="/diabetes">Diabetes</a>
+        <a href="/liver">Liver</a>
+        <a href="/mental">Depresion</a>
+      </div>
+    </div>
+    
+    <script src="{{url_for('static',filename='js/script.js')}}"></script>
+</body>
+</html>
+    
+  

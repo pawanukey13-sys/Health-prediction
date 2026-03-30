@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diabetes Health</title>
+    <link
+      rel="stylesheet"
+      href="{{url_for('static',filename='css/style.css')}}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!--left pannel-->
+      <div class="left">
+        <h1>Diabetes AI Prediction</h1>
+        <p>Predict Diabetes risk using AI insights</p>
+        <img
+          src="{{url_for('static', filename = 'images/diabetes.jpg')}}"
+          alt="diabetes"
+        />
+      </div>
+
+      <!--right panel-->
+      <div class="right">
+        <div class="card">
+          <div class="icon"></div>
+          <h2>Diabetes Risk Prediction</h2>
+          <p class="subtitle">Enter details below</p>
+          <!--section 1-->
+          <div class="section">
+            <h3>Patient Information</h3>
+            <div class="form-grid">
+              <div class="input-group">
+                <label>Age</label>
+                <input id="Diabetes_Age" placeholder="Age" />
+              </div>
+            </div>
+          </div>
+          <!--section 2-->
+          <div class="section">
+            <h3>Medical Parameter</h3>
+            <div class="form-grid">
+              <div class="input-group">
+                <label>Pregnancies</label>
+                <input id="Pregnancies" />
+              </div>
+            
+            <div class="input-group">
+              <label>Glucose</label>
+              <input id="Glucose" />
+            </div>
+            <div class="input-group">
+              <label>Blood Pressure</label>
+              <input id="BloodPressure" />
+            </div>
+            <div class="input-group">
+              <label>Skin Thickness</label>
+              <input id="SkinThickness" />
+            </div>
+            <div class="input-group">
+              <label>Insulin</label>
+              <input id="Insulin" />
+            </div>
+
+            <div class="input-group">
+              <label>Body Mass Index</label>
+              <input id="BMI" />
+            </div>
+
+            <div class="input-group">
+              <label>Diabetes Pedigree Function</label>
+              <input id="DiabetesPedigreeFunction" />
+            </div>
+          </div>
+          </div>
+
+          <button onclick="Diabetespredict()">Predict</button>
+          <div id="Diabetes_result"></div>
+        </div>
+      </div>
+    </div>
+    <script src="{{url_for('static',filename='js/script.js')}}"></script>
+  </body>
+</html>

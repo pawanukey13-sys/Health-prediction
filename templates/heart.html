@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heart Health</title>
+    <link
+      rel="stylesheet"
+      href="{{url_for('static',filename = 'css/style.css')}}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!--left panel-->
+      <div class="left">
+        <h1>Heart Disease AI Prediction</h1>
+        <p>Heart Disease prediction using AI insights Simple.Fast.Reliable.</p>
+        <img
+          src="{{url_for('static',filename = 'images/heart.jpeg')}}"
+          alt=""
+        />
+      </div>
+      <!--right panel-->
+      <div class="right">
+        <div class="card">
+          <!-- ICON + TITLE -->
+          <div class="icon">❤️</div>
+          <h2>Heart Disease Prediction</h2>
+          <p class="subtitle">Enter details below</p>
+
+          <!-- SECTION 1 -->
+          <div class="section">
+            <h3>Patient Information</h3>
+            <div class="form-grid">
+              <div class="input-group">
+                <label>Age</label>
+                <input id="age" />
+              </div>
+
+              <div class="input-group">
+                <label>Gender</label>
+                <select id="sex">
+                  <option>Male</option>
+                  <option>Female</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2 -->
+          <div class="section">
+            <h3>Medical Parameters</h3>
+            <div class="form-grid">
+              <div class="input-group">
+                <label>Chest Pain Type</label>
+                <select id="cp">
+                  <option>Typical angina</option>
+                  <option>Asymptomatic</option>
+                  <option>Non-anginal</option>
+                  <option>Atypical angina</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label>Blood Pressure</label>
+                <input id="trestbps" />
+              </div>
+              <div class="input-group">
+                <label>Cholesterol</label>
+                <input id="chol" />
+              </div>
+              <div class="input-group">
+                <label>Fasting Blood Sugar</label>
+                <select id="fbs">
+                  <option>True</option>
+                  <option>False</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label>Rest ECG</label>
+                <select name="restecg" id="restecg">
+                  <option>Normal</option>
+                  <option>Lv hypertrophy</option>
+                  <option>St-t abnormality</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label>Max Heart Rate</label>
+                <input class="input-field" id="thalch" />
+              </div>
+              <div class="input-group">
+                <label>Exercise Angina</label>
+                <select name="exang" id="exang">
+                  <option>True</option>
+                  <option>False</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label>Oldpeak</label>
+                <input id="oldpeak" />
+              </div>
+              <div class="input-group">
+                <label>Slope of ST segment</label>
+                <select name="Slope" id="slope">
+                  <option>Downsloping</option>
+                  <option>Flat</option>
+                  <option>Upsloping</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label>Number of major vessels coloredby fluoroscopy</label>
+                <select name="ca" id="ca">
+                  <option>0.0</option>
+                  <option>1.0</option>
+                  <option>2.0</option>
+                  <option>3.0</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="thal">Thalassemia </label>
+                <select name="thal" id="thal">
+                  <option>normal</option>
+                  <option>fixed defect</option>
+                  <option>reversable defect</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- BUTTON -->
+            <button onclick="predictHeart()">Predict</button>
+
+            <!-- RESULT -->
+            <div id="heart_result" class="result-box"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="{{url_for('static',filename='js/script.js')}}"></script>
+  </body>
+</html>

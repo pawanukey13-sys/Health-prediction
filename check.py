@@ -1,0 +1,16 @@
+import requests
+
+data = {
+    "Pregnancies":6,
+    "Glucose":148,
+    "BloodPressure":72,
+    "SkinThickness":35,
+    "Insulin":0,
+    "BMI":33.6,
+    "DiabetesPedigreeFunction":0.627,
+    "Age":50
+}
+
+r = requests.post("http://127.0.0.1:5000/predict_diabetes", json=data)
+
+print(r.json())
