@@ -1,26 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Health Application</title>
-    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Health Diagnostics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/design.css') }}" />
 </head>
 <body>
-    <h1>AI Based Disease Prediction</h1>
-    <div class="home">
-      <p>Welcome to Disease prediction page with the help of AI</p>
-      <p>Choose a model:</p>
-      <div class="menu">
-        <a href="/heart">Heart</a>
-        <a href="/diabetes">Diabetes</a>
-        <a href="/liver">Liver</a>
-        <a href="/mental">Depresion</a>
-      </div>
+
+  <header class="topbar">
+    <a href="/" class="topbar-brand">
+      <span class="pulse-dot"></span>
+      <span class="topbar-brand-text">AI Health Diagnostics<span>Multi-model prediction console</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="status-chip"><span class="dot"></span>4 MODELS ONLINE</span>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <span class="knob">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.4 5.4 0 0 1-7.54-7.54c-.44-.06-.9-.1-1.36-.1z"/></svg>
+        </span>
+      </button>
     </div>
-    
-    <script src="{{url_for('static',filename='js/script.js')}}"></script>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="hero-eyebrow">Diagnostic console</span>
+      <h1>Four models. One console for early&nbsp;signals.</h1>
+      <p class="lede">Early screening changes outcomes across all four of these conditions. Select a module below and enter the relevant clinical values to generate a model-based prediction with a confidence readout.</p>
+
+      <svg class="waveform" viewBox="0 0 340 60" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,30 L60,30 L75,10 L90,50 L105,5 L120,45 L135,30 L200,30 L215,15 L230,45 L245,30 L340,30" />
+      </svg>
+    </section>
+
+    <!-- Awareness strip -->
+    <section class="awareness">
+      <div class="section-head">
+        <span class="section-eyebrow">Why screening matters</span>
+        <h2>The scale behind each module</h2>
+        <p>These four conditions are among the most common and most preventable health burdens worldwide — and early detection consistently improves outcomes.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-value">1 in 3</div>
+          <div class="stat-label">deaths worldwide are linked to cardiovascular disease — around 19.8 million lives a year.</div>
+          <div class="stat-source">SOURCE: WHO, 2022</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-value">589M</div>
+          <div class="stat-label">adults are living with diabetes globally — roughly 1 in 9 people aged 20–79.</div>
+          <div class="stat-source">SOURCE: IDF DIABETES ATLAS, 2024</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-value">~2M</div>
+          <div class="stat-label">deaths each year are caused by liver disease — about 4% of all deaths globally.</div>
+          <div class="stat-source">SOURCE: GBD / WHO ESTIMATES</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-value">1 in 4</div>
+          <div class="stat-label">university students report depressive symptoms — notably higher than the general population.</div>
+          <div class="stat-source">SOURCE: META-ANALYSES, GLOBAL STUDIES</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="module-grid">
+      <a href="/heart" class="module-card">
+        <div class="module-index">MODULE 01 — CARDIAC</div>
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.6-10-9.3C.5 8.1 2.4 4.5 6 4.5c2.2 0 3.7 1.3 6 4 2.3-2.7 3.8-4 6-4 3.6 0 5.5 3.6 4 7.2C19.5 16.4 12 21 12 21z"/></svg>
+        </div>
+        <h3>Heart Disease</h3>
+        <p>Assess cardiac risk using chest pain type, ECG readings, and exercise response.</p>
+        <span class="module-cta">Open module →</span>
+      </a>
+
+      <a href="/diabetes" class="module-card">
+        <div class="module-index">MODULE 02 — METABOLIC</div>
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2s6 7.5 6 12a6 6 0 1 1-12 0c0-4.5 6-12 6-12z"/></svg>
+        </div>
+        <h3>Diabetes</h3>
+        <p>Estimate diabetes risk from glucose, insulin, BMI, and pedigree factors.</p>
+        <span class="module-cta">Open module →</span>
+      </a>
+
+      <a href="/liver" class="module-card">
+        <div class="module-index">MODULE 03 — HEPATIC</div>
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13c0-4 3-8 8-8 4 0 6 2 8 2s2-1 2-1 1 5-2 8c-2 2-4 3-8 3-4 0-8-1-8-4z"/></svg>
+        </div>
+        <h3>Liver Disease</h3>
+        <p>Screen for liver dysfunction using bilirubin, enzyme, and protein levels.</p>
+        <span class="module-cta">Open module →</span>
+      </a>
+
+      <a href="/mental" class="module-card">
+        <div class="module-index">MODULE 04 — WELLBEING</div>
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3a5 5 0 0 0-5 5c0 1 .3 1.8.8 2.5C4.3 11.2 4 12 4 13a4 4 0 0 0 4 4h.5V20a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-2.7c1.8-.9 3-2.7 3-4.8 0-3-2.5-5.5-5.5-5.5H12a4.5 4.5 0 0 0-3-3.5z"/></svg>
+        </div>
+        <h3>Mental Health</h3>
+        <p>Gauge depression risk indicators from academic and lifestyle survey data.</p>
+        <span class="module-cta">Open module →</span>
+      </a>
+    </section>
+
+    <p class="disclaimer-strip">This console is a student ML project for demonstration purposes. Predictions are not a medical diagnosis — always consult a qualified clinician. If you're struggling with your mental health, please reach out to a counselor or a trusted mental health professional.</p>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
-    
-  

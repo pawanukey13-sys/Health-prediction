@@ -100,7 +100,8 @@ print(liver_df)
 # elements_list = column_data.tolist()
 
 # print(elements_list)
-
+liver_df["Dataset"] = liver_df["Dataset"].map({1: 1, 2: 0})
+liver_df = liver_df.dropna()
 X_li = liver_df.drop("Dataset",axis=1)
 y_li = liver_df["Dataset"]
 cat_features = ['Gender']
@@ -113,6 +114,7 @@ model_liver = CatBoostClassifier(
 )
 model_liver.fit(X_train_li,y_train_li,cat_features)
 y_pred_li = model_liver.predict(X_test_li)
+print("classes:",model_liver.classes_)
 print("Accuracy :",accuracy_score(y_test_li,y_pred_li))
 print("Accu:", classification_report(y_test_li,y_pred_li))
 

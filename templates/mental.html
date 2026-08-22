@@ -1,137 +1,194 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Depresion prediction</title>
-    <link
-      rel="stylesheet"
-      href="{{url_for('static',filename='css/style.css')}}"
-    />
-  </head>
-  <body>
-    <div class="container">
-      <!--left panel-->
-      <div class="left">
-        <h1>Mental Health AI</h1>
-        <p>
-          Predict mental health risk using AI-powered insights. Simple. Fast.
-          Reliable.
-        </p>
-        <img
-          src="{{url_for('static',filename = 'images/mental.png')}}"
-          alt="mental health"
-        />
-        <!-- <img src="{{url_for('static',filename = 'images/mental2.jpg')}}" alt=""> -->
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Health AI Prediction</title>
 
-      <!--Right panel -->
-      <div class="right">
-        <div class="card">
-          <div class="icon"></div>
-          <h2>Mentel health prediction</h2>
-          <p class="subtitle">Enter details below</p>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
 
-          <!--section 1-->
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <a href="/" class="topbar-brand">
+      <span class="pulse-dot"></span>
+      <span class="topbar-brand-text">AI Health Diagnostics<span>Multi-model prediction console</span></span>
+    </a>
+    <div class="topbar-right">
+      <a href="/" class="topbar-back">← All modules</a>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <span class="knob">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.4 5.4 0 0 1-7.54-7.54c-.44-.06-.9-.1-1.36-.1z"/></svg>
+        </span>
+      </button>
+    </div>
+  </header>
 
-          <div class="section">
-            <h3>Personal Info</h3>
+  <!-- Main Dashboard Grid Layout -->
+  <main class="dashboard-grid">
 
-            <div class="form-grid">
-              <div class="input-group">
-                <label>Gender</label>
-                <select id="gender">
-                  <option>Male</option>
-                  <option>Female</option>
-                </select>
-              </div>
+    <!-- Left: Intake Form Sections -->
+    <section class="intake-section">
+      <form id="mentalForm" onsubmit="return false;">
 
-              <div class="input-group">
-                <label>Age</label>
-                <input id="mental_Age" placeholder="Enter age" />
-              </div>
+        <!-- Card 01: Personal Info -->
+        <div class="content-card">
+          <div class="card-header">
+            <span class="card-step">01</span>
+            <div>
+              <h2>Personal Demographics</h2>
+              <p>Basic background attributes</p>
             </div>
           </div>
+          <div class="form-grid cols-2">
+            <div class="input-field">
+              <label for="gender">Gender</label>
+              <div class="input-box">
+                <select id="gender" required>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+            </div>
 
-          <!--section 2-->
-          <div class="section">
-            <h3>Acadmic and Health</h3>
-            <div class="form-grid">
-              <div class="input-group">
-                <label>Course</label>
-                <select id="course">
-                  <option>Engineering</option>
-                  <option>Islamic education</option>
-                  <option>BIT</option>
-                  <option>Laws</option>
-                  <option>Mathemathics</option>
-                  <option>Pendidikan islam</option>
-                  <option>BCS</option>
-                  <option>Human Resources</option>
-                  <option>Psychology</option>
-                  <option>Accounting</option>
-                  <option>Marine science</option>
-                  <option>Banking Studies</option>
-                  <option>Business Administration</option>
-                  <option>Biomedical science</option>
-                  <option>IT</option>
-                  <option>Human Sciences</option>
-                  <option>Biotechnology</option>
-                  <option>Communication</option>
-                  <option>Diploma Nursing</option>
-                  <option>Radiography</option>
-                  <option>Nursing</option>
-                </select>
+            <div class="input-field">
+              <label for="mental_Age">Age</label>
+              <div class="input-box">
+                <input type="number" id="mental_Age" placeholder="e.g. 21" min="15" max="100" required />
+                <span class="unit-badge">years</span>
               </div>
-              <div class="input-group">
-                <label>Year</label>
-                <select id="year">
-                  <option>1</option>
-                  <option>2</option>
-                  <option>3</option>
-                  <option>4</option>
-                </select>
-              </div>
-              <div class="input-group">
-                <label for="CGPA">CGPA</label>
-                <select id="CGPA">
-                  <option>3.00 - 3.49</option>
-                  <option>3.50 - 4.00</option>
-                  <option>2.50 - 2.99</option>
-                  <option>2.00 - 2.49</option>
-                  <option>0 - 1.99</option>
-                </select>
-              </div>
+            </div>
 
-              <div class="input-group">
-                <label for="Marital_status">Married</label>
-                <select name="Marital_status" id="Marital_status">
-                  <option>Yes</option>
-                  <option>No</option>
-                </select>
-              </div>
-              <div class="input-group">
-                <label for="Anxiety">Anxiety</label>
-                <select name="Anxiety" id="Anxiety">
-                  <option>Yes</option>
-                  <option>No</option>
-                </select>
-              </div>
-
-              <div class="input-group">
-                <label for="treatment">Treatment</label>
-                <select name="treatment" id="treatment">
-                  <option>Yes</option>
-                  <option>No</option>
+            <div class="input-field">
+              <label for="Marital_status">Marital Status</label>
+              <div class="input-box">
+                <select id="Marital_status" required>
+                  <option value="No">Single / Unmarried</option>
+                  <option value="Yes">Married</option>
                 </select>
               </div>
             </div>
           </div>
-          <button onclick="mentalpredict()">Predict</button>
-          <div id="mental_model"></div>
+        </div>
+
+        <!-- Card 02: Academic & Clinical Indicators -->
+        <div class="content-card">
+          <div class="card-header">
+            <span class="card-step">02</span>
+            <div>
+              <h2>Academic & Clinical Status</h2>
+              <p>Educational context and mental health history</p>
+            </div>
+          </div>
+          <div class="form-grid cols-2">
+            <div class="input-field">
+              <label for="course">Course of Study</label>
+              <div class="input-box">
+                <select id="course" required>
+                  <option value="Engineering">Engineering</option>
+                  <option value="BCS">BCS (Computer Science)</option>
+                  <option value="IT">IT</option>
+                  <option value="BIT">BIT</option>
+                  <option value="Psychology">Psychology</option>
+                  <option value="Laws">Laws</option>
+                  <option value="Mathemathics">Mathematics</option>
+                  <option value="Accounting">Accounting</option>
+                  <option value="Banking Studies">Banking Studies</option>
+                  <option value="Business Administration">Business Administration</option>
+                  <option value="Human Resources">Human Resources</option>
+                  <option value="Human Sciences">Human Sciences</option>
+                  <option value="Communication">Communication</option>
+                  <option value="Biomedical science">Biomedical Science</option>
+                  <option value="Biotechnology">Biotechnology</option>
+                  <option value="Marine science">Marine Science</option>
+                  <option value="Nursing">Nursing</option>
+                  <option value="Diploma Nursing">Diploma Nursing</option>
+                  <option value="Radiography">Radiography</option>
+                  <option value="Islamic education">Islamic Education</option>
+                  <option value="Pendidikan islam">Pendidikan Islam</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-field">
+              <label for="year">Year of Study</label>
+              <div class="input-box">
+                <select id="year" required>
+                  <option value="1">Year 1</option>
+                  <option value="2">Year 2</option>
+                  <option value="3">Year 3</option>
+                  <option value="4">Year 4</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-field">
+              <label for="CGPA">Academic CGPA</label>
+              <div class="input-box">
+                <select id="CGPA" required>
+                  <option value="3.50 - 4.00">3.50 - 4.00</option>
+                  <option value="3.00 - 3.49">3.00 - 3.49</option>
+                  <option value="2.50 - 2.99">2.50 - 2.99</option>
+                  <option value="2.00 - 2.49">2.00 - 2.49</option>
+                  <option value="0 - 1.99">0.00 - 1.99</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-field">
+              <label for="Anxiety">Anxiety Symptoms</label>
+              <div class="input-box">
+                <select id="Anxiety" required>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-field">
+              <label for="treatment">Current/Past Treatment</label>
+              <div class="input-box">
+                <select id="treatment" required>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <button type="button" class="btn-primary" onclick="mentalpredict()">
+          <span class="btn-text">Run Assessment</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Right: Sticky Diagnostic Console -->
+    <aside class="console-section">
+      <div class="console-card">
+        <div class="console-header">
+          <h3>Diagnostic Console</h3>
+          <span class="console-id">Mental Health Module</span>
+        </div>
+        <div class="console-body">
+          <div id="mental_model" class="result-box">
+            <p class="console-idle">Select your profile metrics and run the assessment to generate predictive insights.</p>
+          </div>
+        </div>
+        <div class="console-footer">
+          <p>Not a clinical psychological evaluation. Results are based on statistical risk indicators—consult a certified professional for medical guidance.</p>
         </div>
       </div>
-    </div>
-    <script src="{{url_for('static',filename='js/script.js')}}"></script>
-  </body>
+    </aside>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
 </html>

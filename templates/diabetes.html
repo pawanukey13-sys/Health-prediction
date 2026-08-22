@@ -1,85 +1,150 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Diabetes Health</title>
-    <link
-      rel="stylesheet"
-      href="{{url_for('static',filename='css/style.css')}}"
-    />
-  </head>
-  <body>
-    <div class="container">
-      <!--left pannel-->
-      <div class="left">
-        <h1>Diabetes AI Prediction</h1>
-        <p>Predict Diabetes risk using AI insights</p>
-        <img
-          src="{{url_for('static', filename = 'images/diabetes.jpg')}}"
-          alt="diabetes"
-        />
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diabetes Risk Prediction</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
 
-      <!--right panel-->
-      <div class="right">
-        <div class="card">
-          <div class="icon"></div>
-          <h2>Diabetes Risk Prediction</h2>
-          <p class="subtitle">Enter details below</p>
-          <!--section 1-->
-          <div class="section">
-            <h3>Patient Information</h3>
-            <div class="form-grid">
-              <div class="input-group">
-                <label>Age</label>
-                <input id="Diabetes_Age" placeholder="Age" />
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <a href="/" class="topbar-brand">
+      <span class="pulse-dot"></span>
+      <span class="topbar-brand-text">AI Health Diagnostics<span>Multi-model prediction console</span></span>
+    </a>
+    <div class="topbar-right">
+      <a href="/" class="topbar-back">← All modules</a>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <span class="knob">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.4 5.4 0 0 1-7.54-7.54c-.44-.06-.9-.1-1.36-.1z"/></svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Grid Layout -->
+  <main class="dashboard-grid">
+
+    <!-- Left: Intake Form Sections -->
+    <section class="intake-section">
+      <form id="diabetesForm" onsubmit="return false;">
+
+        <!-- Card 01: Demographics -->
+        <div class="content-card">
+          <div class="card-header">
+            <span class="card-step">01</span>
+            <div>
+              <h2>Patient Demographics</h2>
+              <p>Baseline Biological Factors</p>
+            </div>
+          </div>
+          <div class="form-grid cols-2">
+            <div class="input-field">
+              <label for="Diabetes_Age">Age</label>
+              <div class="input-box">
+                <input type="number" id="Diabetes_Age" placeholder="e.g. 45" min="1" max="120" required />
+                <span class="unit-badge">years</span>
+              </div>
+            </div>
+            <div class="input-field">
+              <label for="Pregnancies">Pregnancies</label>
+              <div class="input-box">
+                <input type="number" id="Pregnancies" placeholder="e.g. 2" min="0" required />
+                <span class="unit-badge">count</span>
               </div>
             </div>
           </div>
-          <!--section 2-->
-          <div class="section">
-            <h3>Medical Parameter</h3>
-            <div class="form-grid">
-              <div class="input-group">
-                <label>Pregnancies</label>
-                <input id="Pregnancies" />
+        </div>
+
+        <!-- Card 02: Clinical Measurements -->
+        <div class="content-card">
+          <div class="card-header">
+            <span class="card-step">02</span>
+            <div>
+              <h2>Metabolic & Vitals</h2>
+              <p>Laboratory and physiological parameters</p>
+            </div>
+          </div>
+          <div class="form-grid cols-2">
+            <div class="input-field">
+              <label for="Glucose">Glucose Level</label>
+              <div class="input-box">
+                <input type="number" id="Glucose" placeholder="e.g. 120" min="1" required />
+                <span class="unit-badge">mg/dL</span>
               </div>
-            
-            <div class="input-group">
-              <label>Glucose</label>
-              <input id="Glucose" />
             </div>
-            <div class="input-group">
-              <label>Blood Pressure</label>
-              <input id="BloodPressure" />
+            <div class="input-field">
+              <label for="BloodPressure">Blood Pressure</label>
+              <div class="input-box">
+                <input type="number" id="BloodPressure" placeholder="e.g. 80" min="1" required />
+                <span class="unit-badge">mm Hg</span>
+              </div>
             </div>
-            <div class="input-group">
-              <label>Skin Thickness</label>
-              <input id="SkinThickness" />
+            <div class="input-field">
+              <label for="SkinThickness">Skin Thickness</label>
+              <div class="input-box">
+                <input type="number" id="SkinThickness" placeholder="e.g. 20" min="0" required />
+                <span class="unit-badge">mm</span>
+              </div>
             </div>
-            <div class="input-group">
-              <label>Insulin</label>
-              <input id="Insulin" />
+            <div class="input-field">
+              <label for="Insulin">2-Hour Serum Insulin</label>
+              <div class="input-box">
+                <input type="number" id="Insulin" placeholder="e.g. 85" min="0" required />
+                <span class="unit-badge">mu U/ml</span>
+              </div>
             </div>
-
-            <div class="input-group">
-              <label>Body Mass Index</label>
-              <input id="BMI" />
+            <div class="input-field">
+              <label for="BMI">Body Mass Index (BMI)</label>
+              <div class="input-box">
+                <input type="number" step="0.1" id="BMI" placeholder="e.g. 28.4" min="1" required />
+                <span class="unit-badge">kg/m²</span>
+              </div>
             </div>
-
-            <div class="input-group">
-              <label>Diabetes Pedigree Function</label>
-              <input id="DiabetesPedigreeFunction" />
+            <div class="input-field">
+              <label for="DiabetesPedigreeFunction">Pedigree Function</label>
+              <div class="input-box">
+                <input type="number" step="0.001" id="DiabetesPedigreeFunction" placeholder="e.g. 0.471" required />
+                <span class="unit-badge">score</span>
+              </div>
             </div>
           </div>
-          </div>
+        </div>
 
-          <button onclick="Diabetespredict()">Predict</button>
-          <div id="Diabetes_result"></div>
+        <!-- Action Button -->
+        <button type="button" class="btn-primary" onclick="Diabetespredict()">
+          <span class="btn-text">Run Prediction</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Right: Sticky Diagnostic Console -->
+    <aside class="console-section">
+      <div class="console-card">
+        <div class="console-header">
+          <h3>Diagnostic Console</h3>
+          <span class="console-id">Diabetes Module</span>
+        </div>
+        <div class="console-body">
+          <div id="Diabetes_result" class="result-box">
+            <p class="console-idle">Fill in the patient metrics and run a prediction to see the result here.</p>
+          </div>
+        </div>
+        <div class="console-footer">
+          <p>Not a medical diagnosis. Values typically originate from routine lab bloodwork—always consult a physician.</p>
         </div>
       </div>
-    </div>
-    <script src="{{url_for('static',filename='js/script.js')}}"></script>
-  </body>
+    </aside>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
 </html>
